@@ -1,6 +1,6 @@
 # Midterm report (Overleaf)
 
-`main.tex` is the version for Overleaf. Figures 2 and 3 are built from `results/sixth_run`; the evidence table, the pipeline and the route diagram are drawn in LaTeX inside `main.tex`.
+`main.tex` is the version for Overleaf. Figures 2 and 3 are built from `results/sixth_run`; the evidence and route tables are drawn in LaTeX inside `main.tex`. This is the version submitted as the SPAR midterm report (2 November 2026).
 
 ```bash
 cd paper

@@ -2,12 +2,6 @@
 % SPAR asks for 500 to 1,000 words. Word targets per section follow the SPAR
 % empirical outline. Keep the abstract as plain text: it is pasted into the
 % submission form.
-%
-% 28 Oct (Nat): merged Sidar's 26 Oct draft with the simulation results from
-% the sixth run (21 Oct). Text added in this merge is wrapped in \addtext{...} or a
-% addedblock environment and shows in blue. To remove the blue for submission,
-% change \highlighttrue to \highlightfalse below. Figures come from the
-% simulation repo (paper/make_paper_figs.py); upload them to figures/.
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
@@ -19,88 +13,71 @@
 \usepackage{parskip}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
 \usepackage[font=small,labelfont=bf]{caption}
-\usepackage[hidelinks]{hyperref}
-
-% ---- Highlighting of text added on 28 Oct ----------------------------------
-\newif\ifhighlight
-\highlighttrue   % change to \highlightfalse to print everything in black
-\definecolor{newtext}{RGB}{20,70,170}
-\newcommand{\addtext}[1]{\ifhighlight{\color{newtext}#1}\else#1\fi}
-\newenvironment{addedblock}{\ifhighlight\color{newtext}\fi}{}
-
 % Evidence symbols: measured, stand-in (another regime), guess, nothing yet
 \newcommand{\evM}{\tikz[baseline=-0.6ex]\fill (0,0) circle (0.9ex);}
 \newcommand{\evS}{\tikz[baseline=-0.6ex]{\draw[line width=0.4pt] (0,0) circle (0.9ex); \fill (0,-0.9ex) arc (-90:90:0.9ex) -- cycle;}}
 \newcommand{\evG}{\tikz[baseline=-0.6ex]\draw[line width=0.4pt] (0,0) circle (0.9ex);}
 \newcommand{\evN}{\textit{\footnotesize none}}
+\usepackage[hidelinks]{hyperref}
 
 \title{Verification Evidence for Compute Governance:\\What Inspection Regimes Actually Detect}
-% Author order to be agreed by the team before submission.
-\author{Sidar Aslanoglu \and Vir Khosla \and Joon Baek \and Max Perin \and Nat Elder \and Jonas Kgomo \and Joel Naoki Christoph}
+% Authors in alphabetical order by surname.
+\author{Sidar Aslanoglu \qquad Joon Baek \qquad Joel Naoki Christoph\\
+Nat Elder \qquad Jonas Kgomo \qquad Vir Khosla \qquad Max Perin\\[0.6em]
+\small spar@youthforprivacy.org}
 \date{SPAR Fall 2026 midterm report}
 
 \begin{document}
 \maketitle
 
-\ifhighlight
-\begin{center}
-\fbox{\parbox{0.9\linewidth}{\small\color{newtext}\textbf{Review copy.} Blue text was added on 28 October: simulation results from the sixth run, three figures, two tables and an appendix on the simulation. Everything in black is the 26 October draft. To print it all in black, change \texttt{\textbackslash highlighttrue} to \texttt{\textbackslash highlightfalse} at the top of the file.}}
-\end{center}
-\fi
-
 \begin{abstract}
 % 45 to 90 words. Write last. No citations.
-Proposals to verify rules on frontier AI compute assume that their instruments detect violations. We test this assumption. For instruments drawn from published proposals, we code the evidence on their measured performance and pair each with an analogue from a regime that has run in practice, such as nuclear safeguards or emissions trading. Of the nine rows coded so far, one reports a measured detection rate, from a test rather than field use. \addtext{A compliance model shows that the inputs that decide whether cheating pays are the least measured.}
+Compute governance proposals for frontier AI require reliable verification methods to ensure compliance. We test whether proposed verification methods can detect violations. Drawing on instruments from published proposals, we code the evidence on the instruments' measured detection rates, and pair each instrument with an analogue from an existing regime, such as nuclear safeguards or emissions trading. Of the nine rows coded so far, only two instruments report measured detection rates, both from test environments rather than field use. Our compliance model shows that the variables that decide whether parties will defect are the least measured.
 \end{abstract}
 
 \section{Introduction}
-% 90 to 175 words.
-Compute governance proposals rely on a small set of verification instruments: satellite imagery of data centres, on-chip attestation, compute metering, third-party verifiers and others. The proposals state what each instrument should detect. Few report how often it does, at what false-alarm rate or under what evasion. Without these numbers, policy makers cannot tell whether an inspection regime would deter a developer from under-reporting compute.
+% 200 to 400 words for the final
+Compute governance remains a feasible and potentially effective approach to regulating the training and large-scale deployment of artificial intelligence (AI), owing to compute's higher detectability, excludability, quantifiability and supply chain concentration than those of other inputs to model training, such as data and algorithms \cite{sastry2024}. 
 
-Our research question is what the existing evidence shows about the detection performance of compute verification instruments. We code that evidence directly where it exists. Where it does not, we turn to analogues from inspection regimes with a track record. We then feed the coded values into a compliance model to find the audit and penalty levels at which truthful reporting pays.
+The rapid acceleration in AI capability progress, in addition to an increased frequency and severity of model safety incidents, has sparked several proposals by industry and academia for a slowdown or pause in model capability development \cite{ptf2026,amodei2026}. These proposals, too, often turn to compute as the method of implementation, such as consolidating AI chips into monitored data centres \cite{miri2026} and capping the share of compute that companies spend on capabilities research \cite{dean2026}.
+
+In a similar vein, the US government has taken action to monitor and control the flow of chips to achieve a variety of policy objectives. The Bureau of Industry and Security's rule on remote access to advanced semiconductors, which requires licences for exporting advanced chips to certain countries, came into force on 19 November 2026 \cite{bis2026}. In Congress, the House Foreign Affairs Committee approved the Chip Security Act 42--0 in March 2026 \cite{chipsec2026}. The bill would require exported advanced chips to be secured by a mechanism, such as ping-based location verification or on-site audits, that can show whether a chip has been diverted to a banned destination. 
+
+Compute governance proposals rely on a small set of verification instruments, including but not limited to satellite imagery of data centres, on-chip attestation, compute metering, cloud-provider reporting, chip tracking, framework-compliance verifiers and compute-declaration verifiers. Most proposals that suggest such instruments present little quantitative evidence on how reliably such instruments and methods can detect non-compliance. In the absence of such evidence, policy makers cannot tell whether an inspection regime would deter actors from non-compliance with governance regimes. 
+
+Our research question investigates what the existing evidence shows about the detection performance of compute verification instruments. We collect and organize detection rate evidence directly where it exists. Where there is no public evidence, we turn to analogues from other, existing inspection regimes that have seen field use to estimate the instruments' detection rate when applied to compute governance. We then feed the coded values into a compliance model to inform audit and penalty levels at which truthful reporting of compliance becomes a rational choice for governed actors. 
 
 \section{Related work}
-% 65 to 130 words. Three to five closest works.
-Shavit \cite{shavit2023} proposes compute monitoring through on-chip firmware and sets design targets for detecting large training runs. Aarne, Fist and Withers \cite{aarne2024} describe on-chip mechanisms such as remote attestation. Wasil et al.\ \cite{wasil2024} survey verification methods for international AI agreements. Baker \cite{baker2023} draws lessons for AI treaties from nuclear arms control verification. Christoph \cite{christoph2026} models compute permit markets under imperfect monitoring; our simulation extends that model. These works propose instruments or draw analogies. None of them collects measured detection performance across instruments.
+% 150-300 words
+Shavit \cite{shavit2023} proposes compute monitoring through on-chip firmware and sets design targets for detecting large training runs. Aarne, Fist and Withers \cite{aarne2024} describe on-chip mechanisms such as remote attestation. Brass and Aarne \cite{brass2024} propose verifying a chip's location from signal delays to landmark servers. Feldgoise, Miller and Dohmen \cite{cset2026} assess location verification as an export control enforcement tool and call it ``nascent and untested.'' Tee and Happel \cite{tee2026} develop hardware fingerprints to identify GPUs in location checks and re-identify 24 H200 GPUs with 98.8 percent accuracy.
+
+Egan and Heim \cite{egan2023} propose that compute providers verify the identity and beneficial owners of customers whose compute use reaches a threshold. Heim et al.\ \cite{heim2024} suggest that providers check a customer's actual compute use against what the customer declared. The US Department of Commerce proposed two rules along these lines in 2024 and withdrew both in December 2025 \cite{commerce2024a,commerce2024b}.
+
+Wasil et al.\ \cite{wasil2024} survey verification methods for international AI agreements. Harack et al.\ \cite{harack2025} find that many such agreements appear verifiable without speculative advances in verification technology. Baker et al.\ \cite{baker2025} assess the effectiveness and false-alarm rates of verification mechanisms through a literature review and expert interviews. Baker \cite{baker2023} draws lessons for AI treaties from nuclear arms control verification. Christoph \cite{christoph2026} models compute permit markets under imperfect monitoring; our simulation extends that model. Dean and Larsen \cite{dean2026} propose independent audits of companies' compute disclosures to enforce a cap on compute for capabilities research. These works propose instruments or draw analogies. None of them collect measured detection performance across instruments. 
 
 \section{Methods}
 % 110 to 200 words.
-We keep a case register of instruments from published proposals. An instrument enters the register if it passes four tests: (1) It appears in a published compute governance proposal, (2) It is one instrument: one object checked by one kind of observation, able to raise an alarm on its own, (3) It does not duplicate an existing row under another name, (4) It verifies a claim; restrictions such as export controls are not included.
+We keep a case register of instruments from published compute governance proposals. An instrument enters the register only if it (1) appears in a published compute governance proposal, (2) checks one claim with one type of evidence and can raise an alarm on its own, (3) does not duplicate an existing row under another name and (4) is not a restriction such as an export control.
 
-For each instrument, a coder fills a row with the object verified, the method, the access needed, the threat model and any measured performance. The coding rules ask for a source and page or section for each empirical entry, with design targets, laboratory results and field observations kept apart. The coder then pairs the instrument with one or more analogues from other regimes and records the published target, measured results, inspection effort and known evasion. Two labels go with every pair: evidence confidence (high, medium, low or absent) and transfer confidence (high, medium or low, with a one-line reason). Each instrument is assigned two independent coders, and we compare their rows to fix the field definitions. \addtext{A final field tags which model input the row informs (Figure~\ref{fig:pipeline}).}
+For each instrument, a coder records the object verified, the method, the access and data needed, the threat model and any measured performance. Each empirical entry cites a source and page, and is marked as a design target, laboratory result or field observation. The coder then pairs the instrument with one or more analogues from other regimes and records how they differ, the published target, measured results, inspection effort and known evasion. Coders label evidence confidence (high, medium, low or absent) and transfer confidence (high, medium or low). Evidence confidence rates the measured results. An instrument with no measured detection rate is rated low, and the quality of its sources is noted in a one-line reason. Each instrument is assigned two independent coders. Where they disagree on a label, we keep the lower one and record both views.
 
-Each row informs one or more parameters of a compliance model in which a developer's expected penalty equals the audit probability times the detection probability \addtext{times the chance of punishment} times the fine \cite{christoph2026,kaplow1994}\addtext{; Appendix~\ref{app:sim} describes it}.
+Each row informs one or more inputs of a compliance model \cite{christoph2026,kaplow1994}.
+A developer that under-reports gains $G$ and evades by one of several routes, each facing
+different checks. On route $r$ it is caught with probability $d_r$, punished with
+probability $q$, fined $F$, and pays $c_r G$ to evade. We report the \emph{fine needed}:
+the smallest $F/G$ at which honest reporting pays on every route, over 2,000 draws from
+the coded ranges.
 
-\begin{figure}[t]
-\begin{addedblock}
-\centering
-\begin{tikzpicture}[
-  box/.style={draw, thin, align=center, font=\small, minimum height=1.25cm, text width=2.6cm, fill=#1},
-  box/.default=white,
-  arr/.style={-{Latex[length=2mm]}, draw},
-  lab/.style={font=\scriptsize\itshape, align=center}]
-\node[box=white] (code) {\textbf{Codebook}\\instrument and analogue rows, tagged by model input};
-\node[box=white, right=0.6cm of code] (range) {\textbf{Input ranges}\\low, central, high; measured, stand-in or guess};
-\node[box=white, right=0.6cm of range] (model) {\textbf{Compliance model}\\developer picks the cheapest route past all checks};
-\node[box=black!6, right=0.6cm of model] (out) {\textbf{Results}\\fine needed; which unknown matters most};
-\draw[arr] (code) -- (range);
-\draw[arr] (range) -- (model);
-\draw[arr] (model) -- (out);
-\draw[arr, dashed] (out.south) -- ++(0,-0.75) -| node[lab, pos=0.25, below] {what to look for next: the inputs that move the result most} (code.south);
-\end{tikzpicture}
-\caption{How evidence reaches the model and how the model directs the next round of coding.}
-\label{fig:pipeline}
-\end{addedblock}
-\end{figure}
+
+
 
 \section{Results}
 % 155 to 265 words. Update the table once the second coder rows are in.
 \subsection{Evidence}
-Table~\ref{tab:rows} shows the nine rows coded so far: five instruments and four analogues. \addtext{Table~\ref{tab:evidence} shows what backs each model input.}
+Table~\ref{tab:rows} shows the nine rows coded so far: five instruments and four analogues. Table~\ref{tab:evidence} shows what backs each model input.
 
 \begin{table}[h]
 \centering
@@ -109,21 +86,21 @@ Table~\ref{tab:rows} shows the nine rows coded so far: five instruments and four
 \toprule
 Instrument & Analogue & Measured detection rate & Evidence confidence \\
 \midrule
-CI-02a Framework-compliance verifier & EU emissions trading & none & high \\
+CI-02a Framework-compliance verifier & EU emissions trading & none & low \\
 CI-02b Compute-declaration verifier & not yet coded & none & -- \\
-CI-03 On-chip attestation & IAEA remote monitoring & none & high \\
-CI-04 Compute metering & Nuclear material accountancy & none (lab studies cited) & high \\
+CI-03 On-chip attestation & IAEA remote monitoring & none & low \\
+CI-04 Compute metering & Nuclear material accountancy & lab tests only & low \\
 CI-05 Satellite imagery & IAEA satellite imagery & one test, unconcealed sites & medium \\
 \bottomrule
 \end{tabular}
-\caption{Rows coded by 26 October, one coder per row. Evidence confidence is the label on the analogue row.}
+\caption{Rows coded so far. Evidence confidence rates the measured results, so a row with no measured detection rate is low.}
 \label{tab:rows}
 \end{table}
 
-One instrument has a measured detection rate, from a test rather than field use. A classifier built by Joshua Clymer found 98.6 percent of 214 data-centre test images at a 1 percent false positive rate, with every miss below 4\,MW, after he removed 18 misses by hand as mislabelled or cut off \cite{clymer}. Its tests did not include concealment. For compute metering, the coded row treats detection as a scenario input but cites laboratory studies that tell training from other work by GPU telemetry or power draw, with 97 to 98 percent accuracy that falls to 43 to 87 percent against the hardest disguised workloads in one study \cite{gargiulo2026,rahman2026}. None of the four analogues reports a measured detection rate. The rows do give values for audit effort, timeliness, false alarms and metering noise. The first paired comparison found that the two CI-02 coders had coded different instruments, so we split CI-02 into CI-02a and CI-02b.
+We find that two instruments have a measured detection rate, both from tests rather than field use. A classifier built by Joshua Clymer found 98.6 percent of data centres in a test set of 230 images at a 1 percent false positive rate, with every missed data centre below 4\,MW \cite{clymer}. For compute metering, laboratory classifiers tell training from other work with 97 to 98 percent accuracy, falling to 43 to 87 percent against the hardest disguised workloads in one study \cite{gargiulo2026,rahman2026}. These results assume the chip's telemetry can be trusted, so the row still treats detection as a scenario input. None of the four analogues reports a measured detection rate. The first paired comparison found that the two CI-02 coders had coded different instruments, so we split CI-02 into CI-02a and CI-02b.
+
 
 \begin{table}[t]
-\begin{addedblock}
 \centering
 \small
 \begin{tabular}{@{}lcccc@{}}
@@ -146,51 +123,66 @@ Caught, then punished\textsuperscript{a} & \evN & \evN & \evN & \evN \\
 \caption{What backs each model input, by instrument. \protect\evM\ measured for this instrument; \protect\evS\ measured in another regime (stand-in); \protect\evG\ a stated guess; \protect\evN: no evidence yet; blank: not relevant. CI-02b is not yet coded, so the model uses CI-02a's values for both.\\
 \textsuperscript{a} No codebook label yet; four new labels are proposed. \textsuperscript{b} The row cites laboratory studies (97--98\%; 43--87\% against the hardest disguised workloads) but treats detection as a guess. \textsuperscript{c} Sites not deliberately hidden. \textsuperscript{d} Coded in the CI-05 row, not yet used in the model.}
 \label{tab:evidence}
-\end{addedblock}
 \end{table}
-
 \subsection{Simulation}
-\begin{addedblock}
-All results use placeholder ranges, so they show which numbers matter, not true values \cite{simrepo}.
+All inputs are placeholder ranges, so the numbers describe the model, not a real regime
+\cite{simrepo}. We assume every caught developer is punished; if half were, fines
+would need to double.
 
-\emph{Multiplying catch rates overstates a regime.} A cheater picks the one route past all the checks that pays best. With route choice, the fine needed is 2.0 times the gain with middle-range inputs and 4.4 times in a worst case; multiplying the same catch rates gives 1.1 and 1.4 (Figure~\ref{fig:regime}). Cheaters break the chip checks or train at a hidden site, so satellites carry the regime and the meter's high laboratory catch rate barely matters.
+A developer facing verifiers, attested metering and satellite imagery can hide compute in
+three ways (Table~\ref{tab:routes}). Multiplying catch rates, as if every check saw every
+cheater, gives a fine needed of 1.1 times the gain. Letting the developer choose its route
+puts it at 2.0, or 4.4 under worst-case assumptions (Figure~\ref{fig:regime}). Most
+developers spoof attestation or use a hidden site, so imagery carries the regime: without
+it the fine needed is 14, while a perfect meter changes nothing.
 
-\emph{Small, slow runs are the hard ones.} A 10\textsuperscript{26} FLOP run takes a month on 100,000 GPUs, or 2.7 years on 3,000 GPUs in small sites that imagery mostly misses. The fine needed rises from about 2 to 7--10 times the gain (Figure~\ref{fig:size}). Slow runs need checks that do not rely on seeing a site.
-\end{addedblock}
+Clymer's classifier missed only sites under 4\,MW, about 3,000 GPUs. A run that size, split
+across five sites, needs a fine of 6.7 times the gain, against 2.0 at 100,000 GPUs
+(Figure~\ref{fig:size}). This assumes a year of screening per site; how long hidden sites
+stay visible is a number we now need.
 
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Evasion route & Checks it faces & Extra cost & Chance caught \\
+\midrule
+Under-report on attested chips & verifier, meter & none & 0.75 (0.59) \\
+Spoof attestation & tamper inspection; verifier, partly fooled & 0--20\% & 0.52 (0.37) \\
+Train at an undeclared site & satellite; verifier, rarely & 10--60\% & 0.44 (0.15) \\
+\bottomrule
+\end{tabular}
+\caption{Evasion routes in the modelled regime (verifiers, attested metering, satellite imagery). Extra cost is a share of the gain from hiding; a hidden site costs a further 1--8\% for each extra site. Chance caught per year: median of 2,000 draws, worst case in brackets.}
+\label{tab:routes}
+\end{table}
+ 
 \begin{figure}[t]
-\begin{addedblock}
 \centering
 \includegraphics[width=\linewidth]{figures/regime.pdf}
-\caption{Multiplying catch rates asks for a smaller fine than a cheater who picks its route would need. Regime of verifiers, attested metering and satellite imagery. Lenient: some verifiers go easy on the developer that pays them. Markers: median over 2,000 draws; bars: 10th--90th percentile; dashed line: the main assumption of a fine 5 times the gain.}
+\caption{Fine needed for honest reporting to pay, as a multiple of what the developer gains by hiding compute. \emph{Route choice}: the developer hides in whichever way pays best. \emph{Multiplied}: assumes every check sees every cheater. \emph{Lenient}: the verifier catches only 10--50\% of what it normally would. \emph{Worst case}: worst-case assumptions about evasion. Dots show the middle result of 2,000 runs; bars cover the middle 80\% of runs. Dashed line: a fine of 5 times the gain, as in Christoph's model.}
 \label{fig:regime}
-\end{addedblock}
 \end{figure}
-
-\begin{figure}[t]
-\begin{addedblock}
+ 
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/size.pdf}
-\caption{Small, slow runs need the largest fines. Fine needed against the size of a hidden run. The cheater splits the run across as many sites as suits it; each extra site costs efficiency. Top axis: time that size needs to reach 10\textsuperscript{26} FLOP at 40\% utilisation.}
+\caption{Fine needed for honest reporting to pay, by the size of a hidden training run. The developer can split the run across several sites, but each extra site costs it 1--8\% of the gain. Each site is screened by satellite once a year, however long the run lasts. Top axis, for reference: how long a run of that size takes to reach $10^{26}$ FLOP on H100-class GPUs at 40\% utilisation.}
 \label{fig:size}
-\end{addedblock}
 \end{figure}
 
 \section{Discussion}
 % 110 to 175 words.
-Proposals assume detection rates that few sources measure, and none measures in an operating regime. The analogues we expected to fill this gap do not report them either. Instead, the rows record attacks that worked: TEE.fail passed NVIDIA's attestation check by relaying a genuine H100 report \cite{chuang2025}, and a laboratory team reported defeating all 198 tamper-indicating seals it studied \cite{johnston2002}. \addtext{The model adds that detection is one of three inputs that decide deterrence, alongside the size of the fine and the chance of punishment, neither of which has evidence for any instrument (Table~\ref{tab:evidence}). If a large developer gains more than a flat cap on fines, as in California SB~53 \cite{sb53} and the New York RAISE Act \cite{raise}, no checking rate deters it.}
+Detection success and reliability are inherently challenging to measure in real field use. The analogues we expected to fill this gap do not report field-used instruments' detection rates publicly. Contrary to our expectations, only a few tests, none of them in field use, have measured detection, false positive or evasion rates for the instruments we coded. We recommend that future work test individual instruments with independent red teams and report detection rates under adversarial evasion measures. Future work should also test penalties that cut a developer's access to compute, such as suspending its licence or cutting its cloud access. These could reach the fines our model needs. How often regulators impose them is not yet known.
 
-The study has three limitations so far. Each row has one coder. The simulation runs on placeholder ranges. Five instruments cover a small part of the proposals. In the second half we will complete the second coder rows, add new instruments that pass the four tests and run the model with coded ranges \addtext{(Table~\ref{tab:plan})}.
-
+The study has three limitations. Only CI-03 has both coder rows so far. The simulation runs on placeholder ranges. Five instruments cover a small part of the proposals. In the second half we will complete the second coder rows, add new instruments that pass the four tests and run the model with coded ranges (Table~\ref{tab:plan}).
+ 
 \begin{table}[H]
-\begin{addedblock}
 \centering
 \footnotesize
 \begin{tabular}{@{}lp{0.72\linewidth}@{}}
 \toprule
 By & Work \\
 \midrule
-28 Oct & Second coder rows for CI-03 and CI-04 \\
 9 Nov & All second coder rows in the model; four new codebook tags applied (fine vs gain, punishment follow-through, evasion cost, worst-case catch rate); worst-case values agreed by coder pairs \\
 24 Nov & Final report outline; code cloud reporting (CI-01) and chip tracking, the checks that cover slow runs; replace the guessed site-size curve with coded values \\
 14 Dec & Judge instruments used between states on timeliness (caught before a run finishes); final figures and summary table \\
@@ -198,131 +190,39 @@ By & Work \\
 \end{tabular}
 \caption{Plan for the second half.}
 \label{tab:plan}
-\end{addedblock}
 \end{table}
 
 \section{Conclusion}
 % 45 to 90 words.
-Measured evidence on the detection performance of compute verification instruments is close to absent. Our coded dataset makes this gap visible instrument by instrument. Our compliance model shows which missing numbers matter most for whether an inspection regime deters cheating. So far, only satellite imagery has a measured detection rate.
+Measured evidence on the detection performance of compute verification instruments is close to absent, as shown by our coded dataset. With placeholder inputs, our compliance model requires fines of 2 to 14 times what a developer gains from hiding compute to make honest reporting of compliance a rational choice, but such large fines may be challenging to enforce in practice.
 
 \begin{thebibliography}{99}
 \bibitem{aarne2024} O.~Aarne, T.~Fist and C.~Withers, \emph{Secure, Governable Chips: Using On-Chip Mechanisms to Manage National Security Risks from AI \& Advanced Computing}. Center for a New American Security, January 2024.
 \bibitem{baker2023} M.~Baker, ``Nuclear Arms Control Verification and Lessons for AI Treaties,'' arXiv:2304.04123, 2023.
 \bibitem{christoph2026} J.~N.~Christoph, ``Risk-Weighted Compute Permit Markets under Imperfect Monitoring,'' SSRN working paper 6361077, 2026.
-\bibitem{chuang2025} J.~Chuang et al., ``TEE.fail: Breaking Trusted Execution Environments via DDR5 Memory Bus Interposition,'' October 2025, \url{https://tee.fail/files/paper.pdf}.
 \bibitem{clymer} J.~Clymer, ``Data centers that are not deliberately concealed will be easy to locate,'' 2025. Code: \url{https://github.com/Joshuaclymer/data_center_classifier}.
 \bibitem{gargiulo2026} S.~Gargiulo and G.~Kulp, ``Workload Identification with Physical Side Channels for AI Governance,'' arXiv:2609.00309, 2026.
-\bibitem{johnston2002} R.~G.~Johnston, A.~R.~E.~Garcia and A.~N.~Pacheco, ``The Efficacy of Tamper-Indicating Devices,'' \emph{Journal of Homeland Security}, April 2002, archived at \url{https://web.archive.org/web/20020427060818/http://www.homelandsecurity.org:80/journal/Articles/tamper2.htm}.
-\bibitem{kaplow1994} \addtext{L.~Kaplow and S.~Shavell, ``Optimal Law Enforcement with Self-Reporting of Behavior,'' \emph{Journal of Political Economy} 102(3): 583--606, 1994.}
 \bibitem{rahman2026} R.~Rahman and S.~Tajdari, ``Detecting Hidden ML Training With Zero-Overhead Telemetry,'' arXiv:2606.19262, 2026.
-\bibitem{raise} \addtext{New York Responsible AI Safety and Education (RAISE) Act, signed 19 December 2025, as amended by Chapter 96 of the Laws of 2026: civil penalties up to \$1 million for a first violation and \$3 million for later ones.}
-\bibitem{sb53} \addtext{California Senate Bill 53, Transparency in Frontier Artificial Intelligence Act, 2025: civil penalties up to \$1 million per violation.}
+\bibitem{sastry2024} G.~Sastry et al., ``Computing Power and the Governance of Artificial Intelligence,'' arXiv:2402.08797, 2024.
 \bibitem{shavit2023} Y.~Shavit, ``What Does It Take to Catch a Chinchilla? Verifying Rules on Large-Scale Neural Network Training via Compute Monitoring,'' arXiv:2303.11341, 2023.
-\bibitem{simrepo} N.~Elder, Verification-Evidence-Simulation, \url{https://github.com/marketshaping/Verification-Evidence-Simulation}, \addtext{sixth run, 21 October 2026}.
 \bibitem{wasil2024} A.~R.~Wasil et al., ``Verification Methods for International AI Agreements,'' arXiv:2408.16074, 2024.
+\bibitem{kaplow1994} L.~Kaplow and S.~Shavell, ``Optimal Law Enforcement with Self-Reporting of Behavior,'' \emph{Journal of Political Economy} 102(3): 583--606, 1994.
+\bibitem{simrepo} Verification-Evidence-Simulation, \url{https://github.com/marketshaping/Verification-Evidence-Simulation}, sixth run, 28 October 2026.
+\bibitem{ptf2026} ``Pacing the Frontier,'' statement by employees of frontier AI companies, July 2026, \url{https://www.pacingthefrontier.com/}.
+\bibitem{amodei2026} D.~Amodei, ``We Must Pace the Frontier,'' September 2026, \url{https://darioamodei.com/post/we-must-pace-the-frontier}.
+\bibitem{miri2026} Machine Intelligence Research Institute, ``MIRI's Proposed International Agreement to Prevent the Premature Creation of Artificial Superintelligence (`Plan S'),'' briefing memo, September 2026, \url{https://intelligence.org/wp-content/uploads/MIRIs-International-Agreement-Plan-S-1-Pager.pdf}.
+\bibitem{dean2026} R.~Dean and T.~Larsen, ``Pacing AI via Compute Reallocation,'' AI Futures Project, November 2026, \url{https://pacing-ai.com/}.
+\bibitem{bis2026} Bureau of Industry and Security, ``Addressing Remote Access to Advanced Semiconductors,'' interim final rule, 91 Fed.\ Reg.\ 74970, 19 November 2026.
+\bibitem{chipsec2026} Chip Security Act, H.R.~3447, 119th Cong., amendment in the nature of a substitute, House Committee on Foreign Affairs, 26 March 2026.
+\bibitem{cset2026} J.~Feldgoise, K.~Miller and H.~Dohmen, ``Tracking AI Chips: Assessing Location Verification as an Export Control Enforcement Tool,'' Center for Security and Emerging Technology, September 2026.
+\bibitem{brass2024} A.~Brass and O.~Aarne, ``Location Verification for AI Chips,'' Institute for AI Policy and Strategy, April 2024.
+\bibitem{tee2026} W.~Tee and J.~Happel, ``GPU Fingerprinting for Location Verification,'' arXiv:2605.01930, 2026.
+\bibitem{egan2023} J.~Egan and L.~Heim, ``Oversight for Frontier AI through a Know-Your-Customer Scheme for Compute Providers,'' arXiv:2310.13625, 2023.
+\bibitem{heim2024} L.~Heim et al., ``Governing Through the Cloud: The Intermediary Role of Compute Providers in AI Regulation,'' arXiv:2403.08501, 2024.
+\bibitem{commerce2024a} U.S. Department of Commerce, ``Taking Additional Steps To Address the National Emergency With Respect to Significant Malicious Cyber-Enabled Activities,'' proposed rule, 89 Fed.\ Reg.\ 5698, 29 January 2024, RIN 0694-AJ35, withdrawn 16 December 2025.
+\bibitem{commerce2024b} Bureau of Industry and Security, U.S. Department of Commerce, ``Establishment of Reporting Requirements for the Development of Advanced Artificial Intelligence Models and Computing Clusters,'' proposed rule, 89 Fed.\ Reg.\ 73612, 11 September 2024, RIN 0694-AJ55, withdrawn 16 December 2025.
+\bibitem{harack2025} B.~Harack et al., ``Verification for International AI Governance,'' Oxford Martin AI Governance Initiative, July 2025.
+\bibitem{baker2025} M.~Baker et al., ``Verifying International Agreements on AI: Six Layers of Verification for Rules on Large-Scale AI Development and Deployment,'' arXiv:2507.15916, 2025.
 \end{thebibliography}
-
-\clearpage
-\appendix
-\begin{addedblock}
-\section{The simulation}
-\label{app:sim}
-% Outside the 1,000-word limit. Plain language on purpose: this is the section
-% teammates and readers outside economics should be able to follow.
-
-\subsection{What it is for}
-The evidence dataset says what is known about each verification instrument. The simulation asks what that knowledge is worth: \emph{given what we have coded, would a rule backed by these instruments stop a developer from hiding compute, and which missing number decides the answer?} It is a tool for directing the evidence search and for testing claims made about verification regimes. It is not a forecast. Most inputs are still placeholders, and every input is labelled measured, stand-in or guess so that results can say what they rest on.
-
-Table~\ref{tab:glance} summarises the simulation.
-
-\begin{table}[H]
-\ifhighlight\color{newtext}\fi
-\centering
-\small
-\begin{tabular}{@{}>{\bfseries}p{2.6cm}p{12.2cm}@{}}
-\toprule
-Question & At the rate each instrument already checks, how large must a fine be, relative to what a developer gains by hiding compute, for honest reporting to pay? \\
-\addlinespace
-Takes in & One range (low, central, high) per input per instrument, taken from coded rows and labelled measured, stand-in or guess: catch rates, false alarms, meter error, checking rates, the share of lenient verifiers, evasion costs, and the size of fines. \\
-\addlinespace
-Does & Draws 2,000 sets of inputs. For each, a developer weighs the saving from hiding against the expected fine, using every way of hiding the instruments leave open, and picks the best. \\
-\addlinespace
-Gives back & The fine needed per instrument and for the regime as a whole; which way of hiding sets it; what would change if one instrument were perfect or removed; how the answer depends on run size; and which unknown input moves the answer most. \\
-\addlinespace
-Does not & Predict real behaviour, price a real fine, or say anything about instruments nobody has coded. It does not yet model checks between states, where the question is speed of detection, not fines. \\
-\bottomrule
-\end{tabular}
-\caption{The simulation at a glance.}
-\label{tab:glance}
-\end{table}
-
-\subsection{How it works}
-\paragraph{One developer, one check.} A developer can save some amount by under-reporting compute. If it is checked (chance $\rho$), the check catches the under-report (chance $d$), and a caught developer is punished (chance $q$), it pays a fine $a$ per unit hidden. Hiding pays when the saving $p$ exceeds the expected fine, so honest reporting needs
-\[
-  \frac{a}{p} \;\ge\; \frac{1}{\rho\, d\, q}.
-\]
-The right side is the \emph{fine needed}, as a multiple of the gain. \emph{Worked example:} a verifier checks every year ($\rho = 1$), catches about a third of misreporting ($d = 0.35$, from tax audits), and every caught developer is punished ($q = 1$). The fine needed is $1/0.35 \approx 2.9$ times the gain. If the verifier goes easy, keeping a quarter of its catch rate, the fine needed rises to about 11 times.
-
-\paragraph{Two kinds of check.} Satellites and verifiers are \emph{pass or fail}: they find the violation or they do not. Meters \emph{measure}: they read compute with some error, and the alarm is set so an honest developer is wrongly flagged only rarely. Small under-reports that stay inside the error band are never caught, so a meter leaves a floor of hidden compute roughly the size of its error, whatever the fine.
-
-\paragraph{Several checks at once.} A developer does not face each check in turn. It picks one way of hiding, a \emph{route}, and meets only the checks that can see that route (Figure~\ref{fig:routes}). For each route $r$ with extra cost $c_r$ and chance of being caught $P_r$, the fine needed is $(1-c_r)/(q P_r)$, and the regime needs the largest of these. Multiplying all catch rates together, as if every check saw every cheater, always gives a smaller number. That gap is the error Figure~\ref{fig:regime} measures.
-
-\begin{figure}[H]
-\ifhighlight\color{newtext}\fi
-\centering
-\begin{tikzpicture}[
-  font=\small,
-  devbox/.style={draw=black, thin, fill=white, align=center, text width=1.8cm, minimum height=1.2cm},
-  routebox/.style={draw=black, thin, fill=white, align=left, text width=5.0cm, minimum height=1.05cm, inner sep=4pt},
-  checkbox/.style={draw=black, thin, fill=black!5, align=left, text width=3.9cm, minimum height=1.05cm, inner sep=4pt, font=\scriptsize},
-  resbox/.style={draw=black, thin, fill=white, align=center, text width=2.2cm, minimum height=1.2cm},
-  arr/.style={-{Latex[length=2mm]}, draw=black},
-  head/.style={font=\scriptsize\itshape}]
-\node[devbox] (d) {Developer hides compute};
-\node[routebox, right=0.7cm of d] (r2) {\textbf{2. Break the chip checks, then under-report}\\{\scriptsize small cost; the meter goes blind}};
-\node[routebox, above=0.3cm of r2] (r1) {\textbf{1. Under-report on metered chips}\\{\scriptsize no extra cost}};
-\node[routebox, below=0.3cm of r2] (r3) {\textbf{3. Use a hidden site}\\{\scriptsize large cost; grows with each extra site}};
-\node[checkbox, right=0.5cm of r1] (c1) {verifier\\meter};
-\node[checkbox, right=0.5cm of r2] (c2) {inspection finds tampering\\verifier, partly fooled};
-\node[checkbox, right=0.5cm of r3] (c3) {satellite; small sites are hard to see\\verifier, only through gaps};
-\node[resbox, right=0.5cm of c2] (o) {Caught?\\{\scriptsize punished with chance $q$, pays fine $a$}};
-\node[head, above=0.05cm of r1] (h1) {Ways of hiding};
-\node[head] at (c1.north |- h1) {Checks that can see it};
-\foreach \r/\c in {r1/c1, r2/c2, r3/c3} { \draw[arr] (d.east) -- (\r.west); \draw[arr] (\r.east) -- (\c.west); \draw[arr] (\c.east) -- (o.west); }
-\end{tikzpicture}
-\caption{The three ways of hiding in the combined regime, and the checks that can see each one. The developer picks the route that pays best, so the fine has to deter the cheapest route. In the middle-range inputs cheaters break the chip checks (59\% of draws); in the worst case they use a hidden site (89\%).}
-\label{fig:routes}
-\end{figure}
-
-\paragraph{Run size.} A hidden run of $G$ GPUs needs about $1.2\,G$ kW. The developer can split it across $k$ sites. Imagery finds a smaller site less often (half of sites at 3--10\,MW), but each extra site costs 1--8\% of the gain. The developer picks the $k$ that is hardest to deter. This produces Figure~\ref{fig:size}.
-
-\paragraph{Uncertainty and sensitivity.} Every input is drawn from a triangular distribution over its range, 2,000 times, with a fixed seed. Results report the median and the 10th--90th percentiles. To find which unknown matters most, all inputs are drawn together and each one's rank correlation with the outcome is measured. A worst-case scenario replaces selected ranges with the weakest route the evidence knows about, such as the 43\% catch rate of GPU monitoring against the hardest disguised runs.
-
-\subsection{How it was built and checked}
-Table~\ref{tab:runs} lists the runs so far. Each run's folder records the command, code version, package versions and a copy of every input, and new inputs are added without changing earlier results for the same seed. Twenty-two automated tests check, among other things, that the model matches Christoph's baseline, that route choice never needs a smaller fine than multiplication, and that the route formula agrees with a direct simulation of individual checks.
-
-\begin{table}[H]
-\ifhighlight\color{newtext}\fi
-\centering
-\small
-\begin{tabular}{@{}lll@{}}
-\toprule
-Run & Date & What it added \\
-\midrule
-1 & 13 Oct & Baseline model; few vs many developers; flat fine caps \\
-2 & 18 Oct & First coded inputs: tax-audit catch rate (CI-02), nuclear meter error (CI-04) \\
-3 & 20 Oct & Each instrument's own checking rate; fine needed; worst case; sensitivity analysis \\
-4 & 20 Oct & Combined regime: the developer picks one route past all checks \\
-5 & 20 Oct & Run size: splitting a hidden run across sites \\
-6 & 21 Oct & Verifiers split: framework compliance (CI-02a), compute reconciliation (CI-02b) \\
-\bottomrule
-\end{tabular}
-\caption{Simulation runs to date. Code and results: \cite{simrepo}.}
-\label{tab:runs}
-\end{table}
-
-\subsection{What would change the answers}
-In order of how much they move the results: the size of fines relative to the gain from cheating; how often detection leads to a penalty; how easily each check can be bypassed (breaking chip checks, hiding a site, a lenient verifier); and detection by site size. The first two have no evidence for any instrument yet. Table~\ref{tab:plan} sets out how the second half will fill these gaps.
-\end{addedblock}
 
 \end{document}
