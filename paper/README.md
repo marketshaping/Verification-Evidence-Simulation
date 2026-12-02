@@ -1,10 +1,12 @@
 # Midterm report (Overleaf)
 
-`main.tex` is the version for Overleaf. Figures 2 and 3 are built from `results/sixth_run`; the evidence and route tables are drawn in LaTeX inside `main.tex`. This is the version submitted as the SPAR midterm report (2 November 2026).
+`main.tex` is the midterm report as submitted on 2 November 2026; its figures were built from `results/sixth_run`, and its evidence and route tables are drawn in LaTeX inside it.
+
+For the final report, `make_paper_figs.py` builds `figures/regime.pdf`, `size.pdf` and `split.pdf` from `results/seventh_run`, and `final/simulation.tex` is the Simulation section to paste into the shared Overleaf project.
 
 ```bash
 cd paper
-python make_paper_figs.py         # figures/regime.pdf, figures/size.pdf
+python make_paper_figs.py         # figures/regime.pdf, size.pdf, split.pdf
 python poster/make_poster_fig.py  # poster figure
 ```
 

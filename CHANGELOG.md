@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- **Codebook names.** CI-02a is now "Framework-compliance verifier" and CI-02b "Compute-declaration verifier" in the input files and docs, as in the codebook (was "Third-party verifiers: framework compliance / compute reconciliation"). Names are labels only: no numbers change. Earlier results folders keep the old names.
+- **Paper figures from the seventh run.** `paper/make_paper_figs.py` now reads `results/seventh_run` and adds `split.pdf` (fine needed by splitting cost at 3,000 GPUs). New `paper/final/simulation.tex`: the Simulation section for the final report.
+
 ## Seventh run, 25 November 2026
 - **First inputs from coded analogue rows.** AN-02 (Joon): a public recheck of 1.3% of verified reports a year, new `recheck_rate` rows for CI-02a and CI-02b. It applies only when the verifier is lenient, and is fixed so it uses no random draws. AN-05 (Vir): satellite detection steepness 1.0/1.5/2.0, was 1.5/2.0/3.0.
 - **Cost of each extra hidden site** raised to 3–15% (was 1–8%), as agreed on 18 Nov; the range is a placeholder until agreed with Vir.

@@ -1,4 +1,4 @@
-"""Paper Figures 3 and 4 (6.3 in wide), drawn from results/sixth_run."""
+"""Paper figures (6.3 in wide), drawn from results/seventh_run: regime.pdf, size.pdf, split.pdf."""
 import csv
 from pathlib import Path
 import numpy as np
@@ -7,7 +7,7 @@ import style
 
 style.apply(9)
 HERE = Path(__file__).resolve().parent
-RUN = HERE.parent / "results" / "sixth_run"
+RUN = HERE.parent / "results" / "seventh_run"
 OUT = HERE / "figures"
 rows = lambda f: list(csv.DictReader(open(RUN / f)))
 
@@ -66,4 +66,26 @@ top.set_xlabel("Time that size needs to reach $10^{26}$ FLOP")
 ax.legend(loc="upper right", bbox_to_anchor=(1, 0.9))
 fig.tight_layout()
 fig.savefig(OUT / "size.pdf")
+
+# Figure 5: cost of each extra hidden site, at 3,000 GPUs
+split = [r for r in rows("split_cost.csv") if r["gpus"] == "3000" and r["verifier"] == "honest"]
+fig, ax = plt.subplots(figsize=(6.3, 2.6))
+for scen, col, ls, mk, name in (("main", style.ACCENT, "-", "o", "Middle-range inputs"),
+                                ("worst_case", style.ACCENT2, "--", "s", "Worst case")):
+    s_ = [r for r in split if r["scenario"] == scen]
+    c = [100 * float(r["split_cost_per_site"]) for r in s_]
+    ax.plot(c, [float(r["fine_needed_p50"]) for r in s_], color=col, ls=ls, lw=1.4, marker=mk, ms=3.5, label=f"{name} (median)")
+ax.axvspan(3, 15, color=style.GREY, alpha=0.12, lw=0)
+ax.text(9, 1.15, "range assumed in the main run", ha="center", va="bottom", fontsize=8, color=style.GREY)
+ax.axhline(5, color=style.GREY, ls=(0, (2, 2)), lw=0.7)
+ax.text(29.5, 5.25, "fine = 5$\\times$ gain", ha="right", va="bottom", fontsize=8, color=style.GREY)
+ax.set_xlim(-0.5, 30.5); ax.set_ylim(1, 14)
+ax.set_yscale("log"); ax.minorticks_off()
+ax.set_yticks([1, 2, 5, 10], ["1$\\times$", "2$\\times$", "5$\\times$", "10$\\times$"])
+ax.set_xticks([0, 5, 10, 15, 20, 25, 30], ["0%", "5%", "10%", "15%", "20%", "25%", "30%"])
+ax.set_xlabel("Cost of each extra hidden site (share of the gain from hiding)")
+ax.set_ylabel("Fine needed (multiple of gain)")
+ax.legend(loc="upper right")
+fig.tight_layout()
+fig.savefig(OUT / "split.pdf")
 print("ok")

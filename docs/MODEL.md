@@ -20,7 +20,7 @@ This is the headline number in each run (`headline.csv`, Figure 1). It extends C
 
 | Kind | Examples | What a check does | Consequence |
 |---|---|---|---|
-| **Pass/fail** | CI-02 third-party verifiers, CI-05 satellite imagery | Finds the violation or doesn't | The formula above is exact. Below the bar, a developer hides as much as it can; above it, nothing |
+| **Pass/fail** | CI-02a framework-compliance verifier, CI-02b compute-declaration verifier, CI-05 satellite imagery | Finds the violation or doesn't | The formula above is exact. Below the bar, a developer hides as much as it can; above it, nothing |
 | **Measuring** | CI-03+04 attested compute metering | Reads compute with some error and raises an alarm above a threshold | The formula deters large hiding. Small under-reports inside the error band stay hidden at **any** fine (Figure 2) |
 
 For a measuring instrument the alarm threshold is set so an honest developer is wrongly flagged at the false-alarm rate. More meter error means a wider band to hide in. A higher false-alarm rate means a tighter threshold and less room.

@@ -1,0 +1,99 @@
+% Simulation section for the final report, from results/seventh_run (25 November 2026).
+% Paste into the shared Overleaf project in place of the midterm "Simulation" subsection.
+% Figures: figures/regime.pdf, figures/size.pdf, figures/split.pdf, built by
+% paper/make_paper_figs.py from results/seventh_run. Upload all three to figures/.
+% Numbers are medians of 2,000 draws unless stated. Update for the eighth run where marked.
+\subsection{Simulation}
+All inputs are still placeholder ranges, except two taken from coded analogue rows, so the
+numbers describe the model rather than a real regime \cite{simrepo}. The two coded inputs are
+a public recheck of 1.3\% of verified reports a year (AN-02, EU emissions trading) and the
+shape of the satellite detection curve by target size (AN-05, Global Fishing Watch). We assume
+every caught developer is punished; if half were, every fine below would double.
+
+\paragraph{Combined regime.}
+A developer facing the two verifiers, attested metering and satellite imagery can hide compute
+in three ways (Table~\ref{tab:routes}). Multiplying catch rates, as if every check saw every
+cheater, gives a fine needed of 1.1 times the gain. Letting the developer choose its route
+raises this to 2.0, or 4.4 under worst-case assumptions about evasion
+(Figure~\ref{fig:regime}). In the middle-range inputs, 59\% of cheaters defeat attestation and
+38\% use a hidden site; only 4\% under-report on monitored chips. Imagery therefore carries the
+regime: without it the fine needed rises to 14, while a perfect meter changes nothing, because
+almost no cheater takes the route it watches.
+
+\paragraph{Verifier capture.}
+If the verifier is lenient, catching only 10--50\% of what it normally would, the fine needed
+for the compute-declaration verifier on its own is 9.9 times the gain. Adding a public recheck
+at the EU rate of 1.3\% a year lowers it only to 9.4, even though the model treats a recheck as
+being as good as an honest verifier. In the combined regime the lenient case needs 2.5 (worst
+case 6.1). A small recheck does not fix a captured verifier. Other measures, such as rotation,
+liability or regulators choosing the verifier, as they did in 35\% of EU country-years (AN-02),
+may matter more.
+
+\paragraph{Size of the hidden run.}
+Clymer's classifier missed only sites under 4\,MW \cite{clymer}, about 3,000 GPUs. Small
+hidden runs are therefore the hardest to deter (Figure~\ref{fig:size}). A run of 3,000 GPUs
+needs a fine of 3.7 times the gain (worst case 7.8), against 2.0 at 30,000 GPUs or more
+(worst case 4.5). At 1,000 GPUs, a run that needs eight years to reach $10^{26}$\,FLOP, the
+worst case needs 11.5. A fine of 5 times the gain deters hidden runs from about 2,100 GPUs
+in the middle-range inputs, and from about 12,000 GPUs in the worst case. Below that, the
+checks that do not rely on seeing a site, cloud-provider reporting (CI-01) and chip tracking
+(CI-08), are what could cover these runs. % EIGHTH RUN: add CI-01 and CI-08 here if coded.
+
+\paragraph{Splitting a run.}
+A developer can split a hidden run across several smaller sites, each less likely to be seen,
+at a cost for each extra site. How much this helps depends on that cost, the one input we
+cannot yet anchor (Figure~\ref{fig:split}). If each extra site costs at least 5\% of the gain,
+cheaters stop splitting and a 3,000-GPU run needs about 4 times the gain (worst case 8.0). If
+splitting is nearly free, it needs 8.3 (worst case 11.5). With the satellite curve from AN-05,
+the median cheater uses one site; the sixth run, with a steeper guessed curve, had five.
+% EIGHTH RUN: replace the 3--15% placeholder with the range from the splitting papers.
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Evasion route & Checks it faces & Extra cost & Chance caught \\
+\midrule
+Under-report on attested chips & verifier, meter & none & 0.75 (0.59) \\
+Spoof attestation & tamper inspection; verifier, partly fooled & 0--20\% & 0.52 (0.37) \\
+Train at an undeclared site & satellite; verifier, rarely & 10--60\% & 0.44 (0.15) \\
+\bottomrule
+\end{tabular}
+\caption{Evasion routes in the modelled regime (verifiers, attested metering, satellite
+imagery). Extra cost is a share of the gain from hiding; a hidden site costs a further
+3--15\% for each extra site. Chance caught per year: median of 2,000 draws, worst case in
+brackets.}
+\label{tab:routes}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/regime.pdf}
+\caption{Fine needed for honest reporting to pay, as a multiple of what the developer gains by
+hiding compute. \emph{Route choice}: the developer hides in whichever way pays best.
+\emph{Catch rates multiplied}: assumes every check sees every cheater. \emph{Lenient}: the
+verifier catches only 10--50\% of what it normally would, with a public recheck of 1.3\% a
+year. Dots show the median of 2,000 draws; bars cover the middle 80\%. Dashed line: a fine of
+5 times the gain, as in Christoph's model.}
+\label{fig:regime}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/size.pdf}
+\caption{Fine needed for honest reporting to pay, by the size of a hidden training run, with an
+honest verifier. The developer can split the run across several sites, each costing a further
+3--15\% of the gain. Each site is screened by satellite once a year, however long the run
+lasts. Top axis: how long a run of that size takes to reach $10^{26}$\,FLOP on H100-class GPUs
+at 40\% utilisation.}
+\label{fig:size}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/split.pdf}
+\caption{Fine needed for a hidden run of 3,000 GPUs, by the cost of each extra site it is
+split across. Above about 5\% per site, splitting stops paying and the fine needed no longer
+changes. Shaded: the 3--15\% placeholder range used elsewhere.}
+\label{fig:split}
+\end{figure}

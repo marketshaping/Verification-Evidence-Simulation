@@ -13,7 +13,7 @@ STYLE = {  # ordinal blue ramp, validated; label in every cell so colour is neve
     "N": ("white", INK2, "Nothing yet"),
     "-": ("#f2f1ee", MUTED, ""),
 }
-cols = ["CI-02\nThird-party\nverifiers", "CI-03\nOn-chip\nattestation", "CI-04\nCompute\nmetering", "CI-05\nSatellite\nimagery"]
+cols = ["CI-02a/b\nVerifiers", "CI-03\nOn-chip\nattestation", "CI-04\nCompute\nmetering", "CI-05\nSatellite\nimagery"]
 rows = [
     ("Catch rate, normal use",        ["S", "N", "M", "M"]),
     ("Catch rate, best evasion",      ["N", "N", "M", "N"]),

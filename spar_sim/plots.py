@@ -322,7 +322,7 @@ def plot_split_cost(rows, path, current_multiple=5.0, worlds=2000):
         ax.set_xlabel("Cost of each extra hidden site (% of the gain)")
     axes[0][0].set_ylabel("Fine needed (multiple of gain)")
     axes[0][0].legend(fontsize=7.5, loc="upper right")
-    fig.suptitle("Figure 8. Dearer splitting helps only small runs", fontsize=10.5, x=0.01, ha="left")
+    fig.suptitle("Figure 8. Above about 5% per extra site, cheaters stop splitting their run", fontsize=10.5, x=0.01, ha="left")
     _footer(fig, f"Combined regime, honest verifier, {worlds:,} draws, median. Every other input as in Figure 7; "
                  "only the cost of each extra site is fixed at the value shown. Dotted line: the 5× main assumption.")
     fig.tight_layout(rect=(0, 0.07, 1, 0.94))

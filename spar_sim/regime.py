@@ -75,7 +75,7 @@ REGIME_LABELS = {
 def draw_inputs(instruments: dict[str, Instrument], regime: dict[str, Range], rng: np.random.Generator,
                 n: int, lenient_verifier: bool = False) -> dict[str, np.ndarray]:
     """Draw n worlds of every input the combined regime needs."""
-    v = instruments["CI-02b"].draw(rng, n)  # compute reconciliation (Joon); same inputs as the old CI-02
+    v = instruments["CI-02b"].draw(rng, n)  # compute-declaration verifier (Joon); same inputs as the old CI-02
     m = instruments["CI-03+04"].draw(rng, n)
     s = instruments["CI-05"].draw(rng, n)
     x = {k: r.draw(rng, n) for k, r in regime.items()}

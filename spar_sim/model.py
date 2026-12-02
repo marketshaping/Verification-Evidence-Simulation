@@ -13,7 +13,7 @@ Setting (extends the two-margin model in Christoph, SSRN 6361077):
       d(delta) = d_max * Phi((delta - k * sigma) / sigma).
   Small under-reports hide inside the noise band, which is why a little
   "shaving" stays profitable at any audit rate.
-* Binary instruments (satellite imagery, third-party verification) either
+* Binary instruments (satellite imagery, the CI-02a and CI-02b verifiers) either
   find the violation or not: d(delta) = d_max for any delta > 0.
 * Evaluation margin: a high-risk developer may report the low-risk class,
   saving (alpha - 1) * p * s. Penalty per unit of evaded risk-weighted
