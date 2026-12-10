@@ -50,7 +50,7 @@ Inputs are in `data/regime.csv`. Apart from the meter's catch rate (Rahman & Taj
 
 ## Run size (added 20 Oct)
 
-A hidden run needs power: about 1–1.4 kW per GPU, so 10,000 GPUs draw about 12 MW. The cheater can split the run across several hidden sites. Smaller sites are harder for imagery to find: detection rises with site power and is half at 3–10 MW. Every miss in Clymer's test was under 4 MW. But each extra site costs 1–8% of the gain, because training across sites is slower and needs links between them. The cheater picks the number of sites that's hardest to deter (Figure 7).
+A hidden run needs power: about 1–1.4 kW per GPU, so 10,000 GPUs draw about 12 MW. The cheater can split the run across up to four hidden sites (eighth run; before that, up to 64). Smaller sites are harder for imagery to find: detection rises with site power and is half at 3–10 MW. Every miss in Clymer's test was under 4 MW. But each extra site costs 1–15% of the gain, because training across sites is slower and needs links between them. The cheater picks the number of sites that's hardest to deter (Figure 7).
 
 The same compute can come from a big cluster for a short time or a small one for a long time. A 10²⁶ FLOP run takes about a month on 100,000 H100s, or about 2.7 years on 3,000. The top axis of Figure 7 shows this, assuming 40% utilisation.
 

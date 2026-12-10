@@ -260,3 +260,34 @@ def test_splitting_does_not_help_when_detection_grows_in_proportion_to_power():
     one, _ = R.hidden_route_by_size(x, 3000, max_sites=1)
     many, _ = R.hidden_route_by_size(x, 3000)
     assert np.all(many <= one * 1.01)
+
+
+# ---- Added 9 Dec: eighth run ----
+
+def test_site_cap_is_read_from_the_inputs_and_respected():
+    x = _regime_inputs(n=300)
+    assert np.all(x["max_sites"] == 4)
+    for g in (1000, 3000, 30000):
+        _, sites = R.hidden_route_by_size(dict(x, split_cost_per_site=np.zeros(300)), g)
+        assert sites.max() <= 4
+
+
+def test_site_cap_uses_no_random_draws():
+    # Dropping the fixed max_sites row leaves every other draw unchanged, so the cap's effect is traceable.
+    ins = {i.instrument_id: i for i in load_instruments()}
+    rr = load_regime()
+    with_cap = R.draw_inputs(ins, rr, np.random.default_rng(3), 200)
+    without = R.draw_inputs(ins, {k: v for k, v in rr.items() if k != "max_sites"}, np.random.default_rng(3), 200)
+    for k, v in without.items():
+        assert np.array_equal(v, with_cap[k]), k
+
+
+def test_a_looser_cap_never_needs_a_smaller_fine():
+    # Allowing more sites can only give the cheater more options.
+    x = _regime_inputs(n=300)
+    prev = None
+    for cap in (1, 2, 4, 16, 64):
+        need, _ = R.hidden_route_by_size(x, 3000, max_sites=cap)
+        if prev is not None:
+            assert np.all(need >= prev - 1e-9)
+        prev = need

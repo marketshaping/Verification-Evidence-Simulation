@@ -10,16 +10,17 @@ Simulation track for SPAR Fall 2026, *Verification Evidence for Compute Governan
 make setup                   # once: creates .venv and installs packages
 source .venv/bin/activate
 make test                    # checks the input files, then runs the tests
-make run RUN=seventh_run     # full run into results/seventh_run/ (about 3 minutes)
+make run RUN=eighth_run      # full run into results/eighth_run/ (about 3 minutes)
 make quick                   # smoke test into results/scratch/ (ignored by git)
 ```
 
-Without `make`: `python -m spar_sim.checks`, `python -m pytest -q`, `python -m spar_sim.run --out results/seventh_run`.
+Without `make`: `python -m spar_sim.checks`, `python -m pytest -q`, `python -m spar_sim.run --out results/eighth_run`.
 
 Every results folder holds a `manifest.json` (command, seed, code commit, package versions, input fingerprints) and a copy of the inputs, so any number can be traced back and rerun. Tests also run on GitHub on every push.
 
 ## Latest results
 
+- `results/eighth_run/RESULTS.md` (9 Dec): at most four hidden sites per run, 1–15% of the gain per extra site. Only the run-size results change, and barely.
 - `results/seventh_run/RESULTS.md` (25 Nov): first coded analogue inputs (AN-02 recheck rate, AN-05 detection-by-size shape) and the cost of splitting a run.
 - `results/sixth_run/RESULTS.md` (21 Oct): CI-02 split into CI-02a (framework compliance) and CI-02b (compute reconciliation).
 - `results/fifth_run/RESULTS.md` (20 Oct): run size. Small, slow runs are the hard ones to deter.

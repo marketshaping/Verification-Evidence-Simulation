@@ -1,6 +1,6 @@
 """Run everything and write one results folder.
 
-    python -m spar_sim.run --out results/seventh_run      # full run, about 2 minutes
+    python -m spar_sim.run --out results/eighth_run       # full run, about 2 minutes
     python -m spar_sim.run --quick                       # smoke test, writes results/scratch/
 
 The default output folder, results/scratch/, is ignored by git, so a test run
@@ -213,7 +213,8 @@ def main(argv=None):
     plots.plot_size(size_rows, reg.days_to_threshold, args.out / "fig7_size.png",
                     policy["penalty_slope"] / policy["permit_price"], args.worlds,
                     site_text=f"imagery finds half of sites at {rr['site_p50_mw'].low:g}–{rr['site_p50_mw'].high:g} MW",
-                    split_text=pc(rr["split_cost_per_site"]))
+                    split_text=pc(rr["split_cost_per_site"]),
+                    max_sites=int(rr["max_sites"].central) if "max_sites" in rr else None)
 
     # 8. Cost of splitting a run (added for the seventh run): the same worlds as step 7,
     # with only the cost of each extra site fixed at each value, so any agreed range can be read off.
@@ -233,7 +234,8 @@ def main(argv=None):
                                    "share_hidden_route_sets_fine": float(np.mean(r["hidden_sets_fine"]))})
     write_csv(args.out / "split_cost.csv", split_rows)
     plots.plot_split_cost(split_rows, args.out / "fig8_split_cost.png",
-                          policy["penalty_slope"] / policy["permit_price"], args.worlds)
+                          policy["penalty_slope"] / policy["permit_price"], args.worlds,
+                          max_sites=int(rr["max_sites"].central) if "max_sites" in rr else None)
 
     write_manifest(args.out, vars(args), {"runtime_seconds": round(time.time() - t0, 1)})
     print(f"Wrote results to {args.out} in {time.time() - t0:.0f} s")

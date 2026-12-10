@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-09T19:59:30+00:00",
+  "command": "python -m spar_sim.run --out results/eighth_run",
+  "args": {
+    "out": "results/eighth_run",
+    "worlds": "2000",
+    "seed": "20261014",
+    "scenarios": "main,worst_case",
+    "quick": "False"
+  },
+  "git_commit": null,
+  "uncommitted_changes": null,
+  "python": "3.13.18",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "inputs_sha256": {
+    "placeholder_ranges.csv": "714171b904f06430b65c998816864327fc9c397b1563cf9fc18282359716896f",
+    "policy_ranges.csv": "b73d49ba697ec9b401ce065dede669daad701003d09e694bf0f2eeeaad251ad9",
+    "policy_scenarios.csv": "9909f7511dbcd1ddf5399951bd7b8996c28c67345a4ddcb3c97e2e964361ea4c",
+    "regime.csv": "06507ad95a2315c54190e47dcd255392de5cafe416fdd274deca1ae0ae799baf",
+    "scenarios/worst_case.csv": "773cb3ff37bc46668c8b3381b3f2f033daee93752aafe9343d53688311685bca"
+  },
+  "runtime_seconds": 145.6
+}

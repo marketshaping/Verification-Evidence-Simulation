@@ -28,6 +28,7 @@ Status of each input (`evidence`, `analogue`, `scenario`) is in the `status` col
 | I8 | 13 Oct | **Lenient verifiers**: a share of developers have a verifier whose catch rate is multiplied by a factor below 1. | The verifier is paid by the lab it checks (AN-02). | A measured rate of verifier capture. |
 | I11 | 25 Nov | **A public recheck backs up a lenient verifier** at 1.3% of reports a year (AN-02), catching as well as an honest verifier. Fixed value, no random draws. | AN-02 shows the hired verifier checks everything and the authority rechecks a small share; that recheck is what catches a captured verifier. Assuming it's as good as an honest verifier flatters it. | A measured catch rate for authority rechecks, or a different recheck rate for compute. |
 | I12 | 25 Nov (was 20 Oct) | **Detection-by-size steepness 1–2** (was 1.5–3), from Global Fishing Watch (AN-05): about 2 in ship length, about 1 in area. The 3–10 MW midpoint is unchanged. Splitting cost 3–15% per site (was 1–8%), placeholder. | First measured size curve, though for ships that weren't hiding. Figure 8 shows the result only depends on whether splitting costs more than about 5% per site. | A data-centre detection-by-size curve; Vir's splitting-cost range. |
+| I13 | 9 Dec | **At most four hidden sites per run; each extra site costs 1–15% of the gain** (was up to 64 sites and 3–15%). Fixed at 4, so it uses no random draws. | Agreed for the eighth run (Joel's email after the 2 Dec call). The low end of 1% allows for low-communication training making splitting cheap. | Evidence on how many sites a real run can use, or on the real cost of training across sites. The cap matters only if splitting costs under about 3% per site. |
 
 ## Where numbers come from
 
@@ -62,5 +63,6 @@ Status of each input (`evidence`, `analogue`, `scenario`) is in the `status` col
 - **Worst-case values (N1)** need agreeing with each coder pair.
 - **Sanction fields (N2) and new column O labels (N7):** the labels are agreed (4 Nov); they still need adding to the coding rules tab.
 - **Detection by site size:** the CI-05 row cites Koopmanschap & Barten, Table 5. The model's 3–10 MW midpoint should be replaced with those numbers once the paper is in hand.
-- **Run size (I9, I12):** the 3–10 MW midpoint is still a guess anchored on Clymer's misses. The curve's shape now comes from AN-05 (ships). The per-site cost (3–15%) awaits Vir; only whether it is above or below about 5% matters.
+- **Run size (I9, I12, I13):** the 3–10 MW midpoint is still a guess anchored on Clymer's misses. The curve's shape comes from AN-05 (ships). The splitting inputs (four sites, 1–15% each) are team decisions, not evidence; the four-site cap decides the result only if splitting is nearly free.
+- **CI-01 (cloud reporting):** coded (Sidar, 29 Nov) but not modelled. Its row says training in a developer's own data centre is outside what providers report, which is the hidden-site route. A separate "hide in the cloud" route would need a decision. See `results/eighth_run/RESULTS.md`.
 - **Timeliness model (Q2):** not started.

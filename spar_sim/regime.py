@@ -187,7 +187,10 @@ def sensitivity(x: dict[str, np.ndarray], scenario: str, statuses: dict[str, str
 # so f is 1/2 at site_p50_mw and rises with power. The chance at least one of
 # k sites is found in a year is 1 - (1 - rate * d_site(P / k)) ** k. Each
 # extra site adds split_cost_per_site to the cost of the route. The cheater
-# picks the k that is hardest to deter.
+# picks the k that is hardest to deter, up to max_sites.
+#
+# Eighth run: max_sites is an input (data/regime.csv, fixed at 4 as agreed).
+# MAX_SITES is only the fallback when the input is missing, as in runs 5 to 7.
 # ---------------------------------------------------------------------------
 
 MAX_SITES = 64
@@ -200,8 +203,15 @@ def site_detection(power_mw, x):
 
 
 def hidden_route_by_size(x: dict[str, np.ndarray], gpus: float, sanction_probability=1.0,
-                         max_sites: int = MAX_SITES) -> tuple[np.ndarray, np.ndarray]:
-    """Fine needed to deter the hidden-site route for a run of `gpus`, and the number of sites chosen."""
+                         max_sites: int | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Fine needed to deter the hidden-site route for a run of `gpus`, and the number of sites chosen.
+
+    max_sites: the most sites the run can be split across. If not given, it is read from the
+    max_sites input (fixed, the same in every world), or falls back to MAX_SITES.
+    """
+    if max_sites is None:
+        max_sites = int(x["max_sites"][0]) if "max_sites" in x else MAX_SITES
+    x = {key: v for key, v in x.items() if key != "max_sites"}
     k = np.arange(1, max_sites + 1)[:, None]                     # (K, 1)
     power = gpus * x["kw_per_gpu"][None, :] / 1000.0             # (1, W) MW
     d = site_detection(power / k, {key: v[None, :] for key, v in x.items()})

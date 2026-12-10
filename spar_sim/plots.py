@@ -260,7 +260,7 @@ def plot_weakest_link(head_rows, inst_rows, route_labels, path, verifier="honest
 
 
 def plot_size(rows, days_fn, path, current_multiple=5.0, worlds=2000, site_text="imagery finds half of sites at 3–10 MW",
-              split_text="1–8%"):
+              split_text="1–8%", max_sites=None):
     """Figure 7. Fine needed against the size of the hidden run."""
     titles = {"main": "Main ranges", "worst_case": "Worst case"}
     cols = {"main": "#2a78d6", "worst_case": "#eb6834"}
@@ -288,7 +288,8 @@ def plot_size(rows, days_fn, path, current_multiple=5.0, worlds=2000, site_text=
     ax.legend(fontsize=8, loc="upper right")
     fig.suptitle("Figure 7. Small, slow runs are the hard ones to deter", fontsize=10.5, x=0.01, ha="left")
     _footer(fig, f"Combined regime, honest verifier, {worlds:,} draws; line: median, band: 10th–90th percentile. The cheater splits the run "
-                 f"across as many hidden sites as suits it; {site_text}; each extra site costs {split_text} of the gain. "
+                 + (f"across up to {max_sites} hidden sites as suits it; " if max_sites else "across as many hidden sites as suits it; ")
+                 + f"{site_text}; each extra site costs {split_text} of the gain. "
                  "Time axis assumes 40% utilisation.")
     fig.tight_layout(rect=(0, 0.07, 1, 0.95))
     fig.savefig(path, dpi=200)
@@ -303,7 +304,7 @@ def _days_label(days):
     return f"{days:.0f} d"
 
 
-def plot_split_cost(rows, path, current_multiple=5.0, worlds=2000):
+def plot_split_cost(rows, path, current_multiple=5.0, worlds=2000, max_sites=None):
     """Figure 8. Fine needed against the cost of each extra hidden site, for three run sizes."""
     titles = {"main": "Main ranges", "worst_case": "Worst case"}
     sizes = sorted({r["gpus"] for r in rows})
@@ -322,9 +323,13 @@ def plot_split_cost(rows, path, current_multiple=5.0, worlds=2000):
         ax.set_xlabel("Cost of each extra hidden site (% of the gain)")
     axes[0][0].set_ylabel("Fine needed (multiple of gain)")
     axes[0][0].legend(fontsize=7.5, loc="upper right")
-    fig.suptitle("Figure 8. Above about 5% per extra site, cheaters stop splitting their run", fontsize=10.5, x=0.01, ha="left")
+    title = ("Figure 8. With at most four sites, the cost of splitting barely matters" if max_sites == 4
+             else "Figure 8. Above about 5% per extra site, cheaters stop splitting their run")
+    fig.suptitle(title, fontsize=10.5, x=0.01, ha="left")
     _footer(fig, f"Combined regime, honest verifier, {worlds:,} draws, median. Every other input as in Figure 7; "
-                 "only the cost of each extra site is fixed at the value shown. Dotted line: the 5× main assumption.")
+                 "only the cost of each extra site is fixed at the value shown. "
+                 + (f"At most {max_sites} sites per run. " if max_sites else "")
+                 + "Dotted line: the 5× main assumption.")
     fig.tight_layout(rect=(0, 0.07, 1, 0.94))
     fig.savefig(path, dpi=200)
     plt.close(fig)

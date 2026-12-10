@@ -1,4 +1,6 @@
-"""Paper figures (6.3 in wide), drawn from results/seventh_run: regime.pdf, size.pdf, split.pdf."""
+"""Paper figures (6.3 in wide), drawn from results/eighth_run: regime.pdf, size.pdf, split.pdf.
+
+split.pdf also shows the seventh run (no limit on sites) for comparison."""
 import csv
 from pathlib import Path
 import numpy as np
@@ -7,7 +9,8 @@ import style
 
 style.apply(9)
 HERE = Path(__file__).resolve().parent
-RUN = HERE.parent / "results" / "seventh_run"
+RUN = HERE.parent / "results" / "eighth_run"
+PREV = HERE.parent / "results" / "seventh_run"  # only for the no-cap comparison in split.pdf
 OUT = HERE / "figures"
 rows = lambda f: list(csv.DictReader(open(RUN / f)))
 
@@ -69,14 +72,22 @@ fig.savefig(OUT / "size.pdf")
 
 # Figure 5: cost of each extra hidden site, at 3,000 GPUs
 split = [r for r in rows("split_cost.csv") if r["gpus"] == "3000" and r["verifier"] == "honest"]
+prev = [r for r in csv.DictReader(open(PREV / "split_cost.csv")) if r["gpus"] == "3000" and r["verifier"] == "honest"]
+inputs = {r["parameter"]: r for r in csv.DictReader(open(RUN / "inputs" / "regime.csv"))}
+lo_c, hi_c = (100 * float(inputs["split_cost_per_site"][k]) for k in ("low", "high"))
+cap = int(float(inputs["max_sites"]["central"]))
 fig, ax = plt.subplots(figsize=(6.3, 2.6))
+for scen, ls in (("main", "-"), ("worst_case", "--")):
+    s_ = [r for r in prev if r["scenario"] == scen]
+    ax.plot([100 * float(r["split_cost_per_site"]) for r in s_], [float(r["fine_needed_p50"]) for r in s_],
+            color=style.GREY, ls=ls, lw=0.8, alpha=0.8, label="No limit on sites (seventh run)" if scen == "main" else None)
 for scen, col, ls, mk, name in (("main", style.ACCENT, "-", "o", "Middle-range inputs"),
                                 ("worst_case", style.ACCENT2, "--", "s", "Worst case")):
     s_ = [r for r in split if r["scenario"] == scen]
     c = [100 * float(r["split_cost_per_site"]) for r in s_]
-    ax.plot(c, [float(r["fine_needed_p50"]) for r in s_], color=col, ls=ls, lw=1.4, marker=mk, ms=3.5, label=f"{name} (median)")
-ax.axvspan(3, 15, color=style.GREY, alpha=0.12, lw=0)
-ax.text(9, 1.15, "range assumed in the main run", ha="center", va="bottom", fontsize=8, color=style.GREY)
+    ax.plot(c, [float(r["fine_needed_p50"]) for r in s_], color=col, ls=ls, lw=1.4, marker=mk, ms=3.5, label=f"{name}, at most {cap} sites (median)")
+ax.axvspan(lo_c, hi_c, color=style.GREY, alpha=0.12, lw=0)
+ax.text((lo_c + hi_c) / 2, 1.15, "range assumed in the main run", ha="center", va="bottom", fontsize=8, color=style.GREY)
 ax.axhline(5, color=style.GREY, ls=(0, (2, 2)), lw=0.7)
 ax.text(29.5, 5.25, "fine = 5$\\times$ gain", ha="right", va="bottom", fontsize=8, color=style.GREY)
 ax.set_xlim(-0.5, 30.5); ax.set_ylim(1, 14)
@@ -85,7 +96,7 @@ ax.set_yticks([1, 2, 5, 10], ["1$\\times$", "2$\\times$", "5$\\times$", "10$\\ti
 ax.set_xticks([0, 5, 10, 15, 20, 25, 30], ["0%", "5%", "10%", "15%", "20%", "25%", "30%"])
 ax.set_xlabel("Cost of each extra hidden site (share of the gain from hiding)")
 ax.set_ylabel("Fine needed (multiple of gain)")
-ax.legend(loc="upper right")
+ax.legend(loc="lower right", fontsize=7.5)
 fig.tight_layout()
 fig.savefig(OUT / "split.pdf")
 print("ok")

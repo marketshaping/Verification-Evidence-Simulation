@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## Eighth run, 9 December 2026
+- **Splitting a hidden run, as agreed for the eighth run:** at most four sites (new fixed `max_sites` row in `data/regime.csv`; was a code constant of 64) and 1–15% of the gain for each extra site (was 3–15%). The cap uses no random draws, so every other input keeps its seventh-run values.
+- Only `size.csv` and `split_cost.csv` change. Every other output reproduces the seventh run exactly (instrument names aside, see below).
+- Figures 7 and 8 state the cap; Figure 8 has a new title. `paper/make_paper_figs.py` now reads `results/eighth_run`; `split.pdf` also shows the seventh run (no cap) in grey.
+- `paper/final/simulation.tex` updated to the eighth run, with CI-01 and CI-08 noted.
+- Rows in the 4 Dec codebook: CI-01 (Sidar, 29 Nov) is noted but not modelled (see RESULTS.md). No CI-08 rows yet. Joon's second AN-05 row is dated 8 Dec, after the cutoff, so it goes into the evidence table only.
+- **Tests:** 28, up from 25.
+
+## Since the seventh run
 - **Codebook names.** CI-02a is now "Framework-compliance verifier" and CI-02b "Compute-declaration verifier" in the input files and docs, as in the codebook (was "Third-party verifiers: framework compliance / compute reconciliation"). Names are labels only: no numbers change. Earlier results folders keep the old names.
 - **Paper figures from the seventh run.** `paper/make_paper_figs.py` now reads `results/seventh_run` and adds `split.pdf` (fine needed by splitting cost at 3,000 GPUs). New `paper/final/simulation.tex`: the Simulation section for the final report.
 
