@@ -52,6 +52,14 @@ Every results folder holds a `manifest.json` (command, seed, code commit, packag
 | `baseline/` | The original model, kept for reference |
 | `CHANGELOG.md` | What changed, run by run |
 
+## Licence
+
+- **Code and documentation:** MIT, see `LICENSE`.
+- **Coded evidence:** the input files in `data/`, and the copies of them in `results/*/inputs/`, are CC BY 4.0, see `data/LICENSE`. You can reuse them if you give credit, link to the licence and say what you changed.
+- **Not covered:** the report text and figures in `paper/`. The scripts there are MIT.
+
+To give credit, cite "Verification-Evidence-Simulation authors, SPAR Fall 2026" and link to https://github.com/marketshaping/Verification-Evidence-Simulation.
+
 ## Save changes to GitHub
 
 Run these from this folder, never from your home folder:
